@@ -334,14 +334,27 @@
         });
 
         const logPayload = {
-            timestamp: new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }),
-            staffId: document.getElementById('staffId').value.trim().toUpperCase(), 
-            company: document.getElementById('companyName').value.trim(),
-            name: document.getElementById('userName').value.trim(),
-            score: `${score}/${currentQuizQuestions.length}`,
-            results: finalResultsArray.join(',') 
-            answerDetails: answerDetails
-        };
+    timestamp: new Date().toLocaleString(
+        'ja-JP',
+        { timeZone: 'Asia/Tokyo' }
+    ),
+    staffId: document
+        .getElementById('staffId')
+        .value
+        .trim()
+        .toUpperCase(),
+    company: document
+        .getElementById('companyName')
+        .value
+        .trim(),
+    name: document
+        .getElementById('userName')
+        .value
+        .trim(),
+    score: `${score}/${currentQuizQuestions.length}`,
+    results: finalResultsArray.join(','),
+    answerDetails: answerDetails
+};
 
         fetch(`https://api.github.com/repos/${REPO_PATH}/issues`, {
             method: 'POST',
