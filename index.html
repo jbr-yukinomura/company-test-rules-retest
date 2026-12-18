@@ -305,6 +305,7 @@
         document.getElementById('submitBtn').style.display = 'none';
         
         const finalResultsArray = [];
+        const answerDetails = [];
         currentQuizQuestions.forEach((q, index) => {
             const quizBox = document.getElementById(`box_${index}`);
             const selected = document.querySelector(`input[name="question_${index}"]:checked`);
@@ -313,6 +314,11 @@
             if (isCorrect) score++;
             
             finalResultsArray.push(`${q.id}:${isCorrect ? '〇' : '×'}`);
+            answerDetails.push({
+                questionId: q.id,
+                selectedAnswer: userAnswer,
+                status: isCorrect ? '〇' : '×'
+            });
             
             quizBox.className = `quiz-box ${isCorrect ? 'correct' : 'incorrect'}`;
             const resultDiv = document.createElement('div');
@@ -334,6 +340,7 @@
             name: document.getElementById('userName').value.trim(),
             score: `${score}/${currentQuizQuestions.length}`,
             results: finalResultsArray.join(',') 
+            answerDetails: answerDetails
         };
 
         fetch(`https://api.github.com/repos/${REPO_PATH}/issues`, {
